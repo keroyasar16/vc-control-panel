@@ -30,7 +30,16 @@ async function critical(action,extra={}){const reason=prompt('İşlem gerekçesi
 function renderOperations(){
  $('ipblocks').textContent=JSON.stringify(cache['ip-security']?.blocks||[],null,2);
  $('ipevents').textContent=JSON.stringify(cache['ip-security']?.events||[],null,2);
- $('announcements').textContent=JSON.stringify(cache.announcements?.announcements||[],null,2);
+ $('announcements').replaceChildren();
+ for (const item of cache.announcements?.announcements || []) {
+   const card=document.createElement('div');card.className='announcement-admin-item';
+   const message=document.createElement('p');message.textContent=item.message||'';
+   const meta=document.createElement('small');meta.textContent=`${item.active?'Yayında':'Yayından kaldırıldı'} · ${item.at||''}`;
+   const actions=document.createElement('div');actions.className='actions';
+   if(item.active){const remove=document.createElement('button');remove.className='secondary tiny';remove.textContent='Yayından kaldır';remove.onclick=()=>critical('remove_announcement',{id:item.id});actions.append(remove)}
+   const del=document.createElement('button');del.className='danger tiny';del.textContent='Kalıcı sil';del.onclick=()=>critical('delete_announcement',{id:item.id});actions.append(del);
+   card.append(message,meta,actions);$('announcements').append(card);
+ }
  $('backups').textContent=JSON.stringify(cache.backups||{},null,2);
  $('health').textContent=JSON.stringify(cache.health||{},null,2);
  $('sessions4').replaceChildren();for(const x of cache.sessions?.sessions||[]){const tr=document.createElement('tr');td(tr,x.userId);td(tr,x.id);td(tr,x.createdAt);const cell=td(tr,'');const b=document.createElement('button');b.textContent='Sonlandır';b.className='tiny danger';b.onclick=()=>critical('revoke_session',{id:x.id});cell.append(b);$('sessions4').append(tr)}
