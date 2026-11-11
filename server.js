@@ -23,7 +23,9 @@ function cleanup(){for(const [k,v] of sessions)if(v<Date.now())sessions.delete(k
 const html=fs.readFileSync(path.join(__dirname,'index.html'));
 http.createServer(async(req,res)=>{cleanup();const url=new URL(req.url,'http://localhost');res.setHeader('X-Frame-Options','DENY');res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'self'");
 if(req.method==='GET'&&url.pathname==='/'){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});return res.end(html)}
+if(req.method==='GET'&&url.pathname==='/styles.css'){res.writeHead(200,{'Content-Type':'text/css; charset=utf-8','Cache-Control':'no-store'});return res.end(fs.readFileSync(path.join(__dirname,'styles.css')))}
 if(req.method==='GET'&&url.pathname==='/app.js'){res.writeHead(200,{'Content-Type':'text/javascript; charset=utf-8','Cache-Control':'no-store'});return res.end(fs.readFileSync(path.join(__dirname,'app.js')))}
+if(req.method==='POST' && req.headers.origin && req.headers.origin !== `https://${req.headers.host}`) return send(res,403,{error:'Kaynak doğrulanamadı.'});
 if(req.method==='GET'&&url.pathname==='/api/session')return send(res,200,{authenticated:!!auth(req)});
 if(req.method==='POST'&&url.pathname==='/api/login'){
 const ip=req.socket.remoteAddress||'unknown';const record=attempts.get(ip)||{count:0,until:Date.now()+15*60000};if(record.count>=5&&record.until>Date.now())return send(res,429,{error:'Çok fazla deneme. 15 dakika bekleyin.'});
@@ -31,5 +33,12 @@ let b;try{b=await readBody(req)}catch{return send(res,400,{error:'Geçersiz iste
 if(!secureEq(b.username||'',USER)||!secureEq(b.password||'',PASSWORD)||!validTotp(String(b.code||''))){record.count++;attempts.set(ip,record);return send(res,401,{error:'Giriş bilgileri veya 2FA kodu hatalı.'})}
 attempts.delete(ip);const token=crypto.randomBytes(32).toString('hex');sessions.set(crypto.createHash('sha256').update(token).digest('hex'),Date.now()+8*3600000);return send(res,200,{ok:true},{'Set-Cookie':`vc_control=${token}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=28800`})}
 if(req.method==='POST'&&url.pathname==='/api/logout'){const t=auth(req);if(t)sessions.delete(crypto.createHash('sha256').update(t).digest('hex'));return send(res,200,{ok:true},{'Set-Cookie':'vc_control=; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=0'})}
-if(req.method==='GET'&&url.pathname.startsWith('/api/data/')){if(!auth(req))return send(res,401,{error:'Giriş gerekli.'});const name=url.pathname.slice('/api/data/'.length);if(!['overview','servers','users'].includes(name))return send(res,404,{error:'Bulunamadı.'});try{const upstream=await fetch(new URL('/api/control/'+name,API),{headers:{'x-vc-control-key':KEY},signal:AbortSignal.timeout(7000)});if(!upstream.ok)return send(res,502,{error:'VC yönetim API erişimi başarısız.'});return send(res,200,await upstream.json())}catch{return send(res,502,{error:'VC uygulamasına erişilemiyor.'})}}
+if(req.method==='POST'&&url.pathname==='/api/action'){
+ if(!auth(req))return send(res,401,{error:'Giriş gerekli.'});
+ let body;try{body=await readBody(req)}catch{return send(res,400,{error:'Geçersiz istek.'})}
+ if(!validTotp(String(body.code||'')))return send(res,403,{error:'Kritik işlem için güncel 2FA kodu gerekli.'});
+ if(!['ban','unban','lock','unlock'].includes(body.action))return send(res,400,{error:'Geçersiz işlem.'});
+ try{const upstream=await fetch(new URL('/api/control/action',API),{method:'POST',headers:{'x-vc-control-key':KEY,'Content-Type':'application/json'},body:JSON.stringify({action:body.action,targetId:body.targetId,reason:body.reason,expiresAt:body.expiresAt||null}),signal:AbortSignal.timeout(7000)});const data=await upstream.json();return send(res,upstream.status,data)}catch{return send(res,502,{error:'VC uygulamasına erişilemiyor.'})}
+}
+if(req.method==='GET'&&url.pathname.startsWith('/api/data/')){if(!auth(req))return send(res,401,{error:'Giriş gerekli.'});const name=url.pathname.slice('/api/data/'.length);if(!['overview','servers','users','audit'].includes(name))return send(res,404,{error:'Bulunamadı.'});try{const upstream=await fetch(new URL('/api/control/'+name,API),{headers:{'x-vc-control-key':KEY},signal:AbortSignal.timeout(7000)});if(!upstream.ok)return send(res,502,{error:'VC yönetim API erişimi başarısız.'});return send(res,200,await upstream.json())}catch{return send(res,502,{error:'VC uygulamasına erişilemiyor.'})}}
 return send(res,404,{error:'Bulunamadı.'})}).listen(PORT,'0.0.0.0',()=>console.log('VC CONTROL panel listening on '+PORT));
