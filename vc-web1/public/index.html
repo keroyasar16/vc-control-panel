@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#232438">
+    <title>VC</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2358170846913733"
+     crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="VC ana sayfa">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>VC</span>
+        </a>
+        <span class="topbar-note"><span class="status-dot"></span> Tarayıcında, anında</span>
+      </header>
+
+      <section id="landing" class="landing">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> BİR ARAYA GELMENİN KOLAY YOLU</p>
+          <h1>Sesin gelsin.<br><span>Ekranın da.</span></h1>
+          <p class="hero-description">Sunucunu kur, arkadaşlarını davet et. Sesli konuş, ekranını paylaş. Hepsi tarayıcında.</p>
+          <div class="feature-list">
+            <div class="feature"><span class="feature-icon">◖</span><span>Net sesli sohbet</span></div>
+            <div class="feature"><span class="feature-icon screen-icon">▣</span><span>Tek tıkla ekran paylaşımı</span></div>
+            <div class="feature"><span class="feature-icon people-icon">✳</span><span>12 kişiye kadar küçük odalar</span></div>
+          </div>
+        </div>
+
+        <section class="join-card" aria-labelledby="join-title">
+          <div class="card-orb orb-one"></div>
+          <div class="card-orb orb-two"></div>
+          <div class="card-content">
+            <div class="card-icon" aria-hidden="true">↗</div>
+            <h2 id="join-title">Giriş yap veya kayıt ol</h2>
+            <p>Hesap açıp sunucu kur ya da misafir olarak hemen katıl.</p>
+            <section id="account-panel" class="account-panel" aria-label="Kayıt ve giriş">
+              <div id="auth-options">
+                <div class="auth-tabs" role="tablist" aria-label="Hesap işlemi">
+                  <button class="auth-tab is-active" id="login-tab" type="button" role="tab" aria-selected="true">Giriş yap</button>
+                  <button class="auth-tab" id="register-tab" type="button" role="tab" aria-selected="false">Kayıt ol</button>
+                </div>
+                <form id="auth-form">
+                  <label for="auth-email"><span id="auth-identity-label">E-posta</span></label>
+                  <input id="auth-email" name="email" type="text" maxlength="254" placeholder="E-posta veya kullanıcı adı" autocomplete="username" required>
+                  <label id="auth-username-label" for="auth-username" hidden>Kullanıcı adı</label>
+                  <input id="auth-username" name="username" type="text" minlength="3" maxlength="24" placeholder="Örn. deniz_01" autocomplete="username" hidden>
+                  <label for="auth-password">Şifre <span id="password-hint">En az 8 karakter</span></label>
+                  <input id="auth-password" name="password" type="password" minlength="8" maxlength="128" placeholder="Şifren" autocomplete="current-password" required>
+                  <button id="forgot-password-button" class="forgot-password-button" type="button">Şifremi unuttum</button>
+                  <button id="auth-submit" class="primary-button" type="submit"><span>Giriş yap</span><span aria-hidden="true">→</span></button>
+                </form>
+                <form id="forgot-password-form" class="password-recovery-form" hidden>
+                  <h3>Şifremi unuttum</h3>
+                  <p>Kayıtlı e-posta adresine 30 dakika geçerli bir bağlantı gönderilir.</p>
+                  <label for="forgot-email">E-posta adresin</label>
+                  <input id="forgot-email" type="email" maxlength="254" required autocomplete="email" placeholder="ornek@posta.com">
+                  <button class="primary-button" type="submit">Sıfırlama bağlantısı gönder →</button>
+                  <button class="forgot-password-button" id="forgot-back" type="button">Giriş ekranına dön</button>
+                  <p id="forgot-result" role="status" aria-live="polite"></p>
+                </form>
+                <form id="reset-password-form" class="password-recovery-form" hidden>
+                  <h3>Yeni şifre belirle</h3>
+                  <label for="reset-password">Yeni şifre (en az 8 karakter)</label>
+                  <input id="reset-password" type="password" minlength="8" maxlength="128" autocomplete="new-password" required>
+                  <button class="primary-button" type="submit">Şifremi değiştir →</button>
+                  <p id="reset-result" role="status" aria-live="polite"></p>
+                </form>
+              </div>
+            </section>
+            <form id="server-invite-form" class="guest-invite-form">
+              <label for="server-invite-code">Sunucu davet kodu</label>
+              <div class="inline-input"><input id="server-invite-code" name="inviteCode" type="text" maxlength="64" placeholder="Davet koduyla sunucuya katıl"><button type="submit" aria-label="Sunucuya katıl">→</button></div>
+            </form>
+            <div id="guest-server-list" class="server-list"></div>
+            <div class="guest-divider"><span>YA DA HESAPSIZ DEVAM ET</span></div>
+            <form id="join-form">
+              <label for="display-name">Adın</label>
+              <input id="display-name" name="name" type="text" maxlength="32" placeholder="Nasıl hitap edelim?" autocomplete="nickname" required>
+              <label for="room-code">Oda kodu <span>boş bırakırsan yeni oda açılır</span></label>
+              <div class="room-input">
+                <span aria-hidden="true">#</span>
+                <input id="room-code" name="room" type="text" maxlength="48" placeholder="Örn. cuma-sohbeti" autocomplete="off">
+              </div>
+              <button class="primary-button" type="submit"><span id="join-button-label">Yeni oda oluştur</span><span aria-hidden="true">→</span></button>
+            </form>
+            <div class="card-foot"><span class="lock-icon" aria-hidden="true">⌑</span> Misafir girişi için hesap gerekmez</div>
+          </div>
+        </section>
+      </section>
+
+      <section id="dashboard" class="dashboard-view" hidden>
+        <div class="discord-app-layout">
+          <nav class="guild-rail" aria-label="Ana gezinme">
+            <button class="guild-button guild-home" id="guild-home" type="button" aria-label="Mesajlar ve arkadaşlar"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span id="notification-badge" class="notification-badge" hidden></span></button>
+            <span class="guild-divider" aria-hidden="true"></span>
+            <div id="guild-server-list" class="guild-server-list" aria-label="Sunucular"></div>
+            <button id="guild-create-server" class="guild-button guild-add" type="button" aria-label="Sunucu kur">＋</button>
+          </nav>
+          <aside class="server-sidebar" id="mobile-nav-panel" aria-label="Sunucu gezinme">
+            <header class="server-sidebar-header">
+              <span>Sunucuların</span><span aria-hidden="true">⌄</span>
+              <div class="server-sidebar-actions">
+                <button id="create-server-invite" class="sidebar-action-button" type="button" title="Seçili sunucu için davet kodu oluştur" aria-label="Seçili sunucu için davet kodu oluştur" disabled>↗</button>
+                <button id="open-server-roles" class="sidebar-action-button" type="button" title="Roller ve yetkiler" aria-label="Roller ve yetkiler" disabled>♙</button>
+                <button id="leave-selected-server" class="sidebar-action-button server-leave-action" type="button" title="Seçili sunucudan ayrıl" aria-label="Seçili sunucudan ayrıl" disabled>⇥</button>
+                <button id="open-server-settings" class="sidebar-action-button" type="button" title="Sunucu ayarları" aria-label="Sunucu ayarları" disabled>⚙</button>
+              </div>
+            </header>
+            <div class="server-sidebar-label">TOPLULUKLAR</div>
+            <div id="server-list" class="server-list"></div>
+            <section id="friends-sidebar" class="friends-sidebar" aria-label="Mesajlar ve arkadaşlar" hidden>
+              <label class="friends-sidebar-search"><span aria-hidden="true">⌕</span><input id="friends-search" type="search" placeholder="Sohbet bul ya da başlat" aria-label="Arkadaşlarda ara"></label>
+              <div id="friends-search-results" class="friends-search-results" hidden></div>
+              <button id="friends-sidebar-home" class="friends-sidebar-link is-active" type="button"><span aria-hidden="true">♧</span> Arkadaşlar</button>
+              <div class="friends-sidebar-section">DİREKT MESAJLAR</div>
+              <div id="direct-messages-list" class="direct-messages-list"></div>
+            </section>
+            <form id="dashboard-server-invite-form" class="dashboard-invite-form">
+              <label for="dashboard-server-invite-code">Davet koduyla katıl</label>
+              <div class="inline-input"><input id="dashboard-server-invite-code" name="inviteCode" type="text" maxlength="64" placeholder="Sunucu davet kodu" required><button type="submit" aria-label="Sunucuya katıl">→</button></div>
+            </form>
+            <footer class="dashboard-account">
+              <button id="open-user-settings" class="dashboard-identity profile-settings-button" type="button" aria-label="Kullanıcı ayarlarını aç">
+                <span class="account-avatar" id="account-avatar"></span><span id="account-name"></span><span class="profile-settings-indicator" aria-hidden="true">⚙</span>
+              </button>
+              <div class="account-call-controls" aria-label="Sesli oda kontrolleri">
+                <button id="mute-button" class="account-control-button" type="button" aria-label="Mikrofonu kapat" title="Mikrofonu kapat" aria-pressed="false" disabled>
+                  <svg class="account-control-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3m-4 0h8"></path><path class="icon-slash" d="m4 4 16 16"></path></svg><span id="mute-label" class="sr-only">Mikrofon</span>
+                </button>
+                <button id="sound-mute-button" class="account-control-button" type="button" aria-label="Mikrofonu ve hoparlörü kapat" title="Mikrofonu ve hoparlörü kapat" aria-pressed="false" disabled>
+                  <svg class="account-control-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z"></path><path d="M16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"></path><path class="icon-slash" d="m4 4 16 16"></path></svg><span id="sound-mute-label" class="sr-only">Mikrofonu ve hoparlörü</span>
+                </button>
+                <button id="share-button" class="account-control-button" type="button" aria-label="Ekran paylaş" title="Ekran paylaş" disabled>
+                  <svg class="account-control-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8m-4-4v4m0-14v8m-3-3 3 3 3-3"></path></svg><span id="share-label" class="sr-only">Ekran paylaş</span>
+                </button>
+                <select id="share-quality" class="media-quality-select" aria-label="Ekran paylaşım kalitesi" title="Ekran paylaşım kalitesi" disabled>
+                  <option value="1080-60">1080p 60fps</option><option value="1080-30">1080p 30fps</option><option value="720-30">720p 30fps</option>
+                </select>
+                <button id="camera-button" class="account-control-button" type="button" aria-label="Kamerayı aç" title="Kamerayı aç" disabled>
+                  <svg class="account-control-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"></rect><path d="m16 10 5-3v10l-5-3z"></path></svg><span id="camera-label" class="sr-only">Kamerayı aç</span>
+                </button>
+                <select id="camera-quality" class="media-quality-select" aria-label="Kamera kalitesi" title="Kamera kalitesi" disabled>
+                  <option value="1080-60">1080p 60fps</option><option value="1080-30">1080p 30fps</option><option value="720-30">720p 30fps</option>
+                </select>
+                <button id="leave-button" class="account-control-button account-leave-button" type="button" aria-label="Odadan ayrıl" title="Odadan ayrıl" disabled>
+                  <svg class="account-control-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17v3H4V4h6v3m-2 5h12m-5-5 5 5-5 5"></path></svg><span class="sr-only">Odadan ayrıl</span>
+                </button>
+              </div>
+              <button id="logout-button" class="text-button" type="button">Çıkış yap</button>
+            </footer>
+          </aside>
+          <button id="mobile-nav-backdrop" class="mobile-nav-backdrop" type="button" aria-label="Menüyü kapat" hidden></button>
+          <div id="sidebar-resize-handle" class="sidebar-resize-handle" role="separator" aria-label="Sunucu listesinin genişliğini ayarla" aria-orientation="vertical" aria-valuemin="180" aria-valuemax="420" aria-valuenow="250" tabindex="0"></div>
+          <main class="workspace-main">
+            <header class="workspace-topbar">
+              <button id="mobile-nav-toggle" class="mobile-nav-toggle" type="button" aria-label="Sunucu ve kanal menüsünü aç" aria-expanded="false" aria-controls="mobile-nav-panel">☰</button>
+              <div class="workspace-location"><span aria-hidden="true">◖</span><span>Sesli odalar</span></div>
+              <div class="workspace-topbar-actions">
+                <span class="workspace-online"><span class="status-dot"></span> Tarayıcında, anında</span>
+                <button id="toggle-members-topbar" class="members-toggle-button" type="button" aria-label="Üye listesini aç" title="Üye listesini aç" aria-expanded="false" aria-controls="server-members" hidden>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                </button>
+              </div>
+            </header>
+            <section class="dashboard-content" aria-labelledby="dashboard-title">
+              <div class="dashboard-heading">
+                <div><p class="eyebrow"><span class="eyebrow-line"></span> TOPLULUKLARIN</p><h1 id="dashboard-title">Sunucuların</h1><p>Sunucularını seç veya davet koduyla yeni bir topluluğa katıl.</p></div>
+                <button id="open-create-server" class="primary-button dashboard-create" type="button"><span>＋ Sunucu kur</span><span aria-hidden="true">→</span></button>
+              </div>
+              <section class="workspace-welcome" aria-labelledby="workspace-welcome-title">
+                <div class="welcome-art" aria-hidden="true"><span>◖</span><span>♫</span><span>▣</span></div>
+                <p class="welcome-kicker">BİRLİKTE DAHA GÜZEL</p>
+                <h2 id="workspace-welcome-title">Sohbete katıl, sesini duyur.</h2>
+                <p>Soldan bir sunucu ve ses kanalı seç. Arkadaşlarınla konuş, ekranını paylaş ve aynı odada buluş.</p>
+                <div class="welcome-details"><span><span aria-hidden="true">◖</span> Sesli sohbet</span><span><span aria-hidden="true">▣</span> Ekran paylaşımı</span><span>12 kişiye kadar</span></div>
+              </section>
+            </section>
+              <section id="friends-view" class="friends-view" aria-labelledby="friends-title" hidden>
+                <header class="friends-header">
+                  <div class="friends-heading"><span aria-hidden="true">♧</span><h1 id="friends-title">Arkadaşlar</h1></div>
+                  <nav class="friends-tabs" aria-label="Arkadaş görünümleri">
+                    <button type="button" class="friends-tab is-active" data-friends-tab="online">Çevrim içi</button>
+                    <button type="button" class="friends-tab" data-friends-tab="all">Tümü</button>
+                    <button type="button" class="friends-tab" data-friends-tab="pending">Bekleyen</button>
+                    <button type="button" class="friends-tab friends-add-tab" data-friends-tab="add">Arkadaş Ekle</button>
+                  </nav>
+                </header>
+                <div class="friends-layout">
+                  <section class="friends-main-panel">
+                    <form id="friend-add-form" class="friend-add-form" hidden>
+                      <h2>Arkadaş Ekle</h2>
+                      <p>Kullanıcı adını yazarak arkadaşlık isteği gönder.</p>
+                      <div class="friend-add-input"><input id="friend-username" name="username" type="text" minlength="3" maxlength="24" placeholder="Kullanıcı adı" autocomplete="off" required><button type="submit">İstek gönder</button></div>
+                    </form>
+                    <div class="friends-list-heading"><h2 id="friends-list-title">ÇEVRİM İÇİ — 0</h2><label class="friends-list-search"><span aria-hidden="true">⌕</span><input id="friend-list-search" type="search" placeholder="Ara" aria-label="Arkadaş listesini filtrele"></label></div>
+                    <div id="friends-list" class="friends-list" aria-live="polite"></div>
+                  </section>
+                  <aside class="friends-activity-panel" aria-label="Şimdi aktif">
+                    <h2>Şimdi Aktif</h2>
+                    <div id="friends-activity" class="friends-activity">
+                      <div class="friends-activity-art" aria-hidden="true">♫</div>
+                      <strong>Şimdilik sessiz</strong>
+                      <p>Arkadaşların çevrimiçi olduğunda aktiviteleri burada görünür.</p>
+                    </div>
+                  </aside>
+                </div>
+              </section>
+            <section id="dm-view" class="dm-view" aria-label="Özel mesaj" hidden>
+              <header class="dm-header">
+                <button id="back-to-friends" class="dm-back-button" type="button" aria-label="Arkadaşlara dön">←</button>
+                <span id="dm-avatar" class="friend-avatar"></span>
+                <div class="dm-recipient"><h1 id="dm-title"></h1><p id="dm-status">Özel mesaj</p></div>
+              </header>
+              <div id="dm-messages" class="dm-messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+              <form id="dm-form" class="chat-form dm-form">
+                <label class="sr-only" for="dm-input">Özel mesaj yaz</label>
+                <input id="dm-input" name="message" type="text" maxlength="2000" autocomplete="off" placeholder="Mesajını yaz..." required disabled>
+                <button id="dm-send" type="submit" aria-label="Mesajı gönder" disabled>↑</button>
+              </form>
+            </section>
+            <section id="room" class="room-view workspace-room" hidden>
+              <header class="room-header">
+                <div class="room-heading">
+                  <a class="back-link" href="/" id="leave-link" aria-label="Odadan ayrıl">←</a>
+                  <div><p class="eyebrow room-eyebrow">ŞU AN BURADASIN</p><h1 id="room-title">Oda</h1></div>
+                </div>
+                <button id="copy-invite" class="invite-button" type="button"><span aria-hidden="true">↗</span> Davet bağlantısını kopyala</button>
+              </header>
+
+              <div id="room-notice" class="room-notice" role="status" hidden></div>
+              <div id="participant-grid" class="participant-grid" aria-live="polite"></div>
+
+              <footer class="call-bar">
+                <div class="call-status"><span class="status-dot"></span><span id="participant-count">Bağlanıyor…</span></div>
+                <span class="call-hint">Bağlantın şifreli · En iyi deneyim için kulaklık kullan</span>
+              </footer>
+            </section>
+            <section id="chat-view" class="chat-view" aria-label="Sohbet" hidden>
+              <header class="chat-header">
+                <span class="chat-header-icon" aria-hidden="true">#</span>
+                <div><h1 id="chat-title">Sohbet</h1><p id="chat-subtitle">Mesajların sunucuda saklanır.</p></div>
+                <button id="toggle-members" class="return-to-voice" type="button" aria-expanded="false" aria-controls="server-members">Üyeler</button>
+                <button id="retry-chat" class="return-to-voice" type="button" hidden>Yeniden dene</button>
+                <button id="return-to-voice" class="return-to-voice" type="button" hidden>Ses kanalına dön</button>
+              </header>
+              <div id="chat-messages" class="chat-messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+              <form id="chat-form" class="chat-form">
+                <label class="sr-only" for="chat-input">Mesaj yaz</label>
+                <input id="chat-input" name="message" type="text" maxlength="2000" autocomplete="off" placeholder="Mesajını yaz..." required disabled>
+                <button id="send-chat-message" type="submit" aria-label="Mesajı gönder" disabled>↑</button>
+              </form>
+            </section>
+          </main>
+          <aside id="server-members" class="server-members" aria-label="Çevrim içi hesaplar ve sunucu üyeleri" hidden>
+            <header class="server-members-header">
+              <h2>Üyeler ve çevrim içi hesaplar</h2>
+              <span id="server-member-count" class="server-member-count">0</span>
+            </header>
+            <section class="server-member-group" aria-labelledby="online-members-title">
+              <h3 id="online-members-title"><span class="member-status-dot is-online"></span>ÇEVRİMİÇİ HESAPLAR <span id="online-member-count">0</span></h3>
+              <div id="online-members" class="server-member-list"></div>
+            </section>
+            <section class="server-member-group" aria-labelledby="offline-members-title">
+              <h3 id="offline-members-title"><span class="member-status-dot"></span>ÇEVRİMDIŞI <span id="offline-member-count">0</span></h3>
+              <div id="offline-members" class="server-member-list"></div>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+      <dialog id="create-server-dialog" class="create-server-dialog" aria-labelledby="create-server-title">
+        <form id="create-server-form">
+          <button id="close-create-server" class="dialog-close" type="button" aria-label="Kapat">×</button>
+          <div class="card-icon" aria-hidden="true">＋</div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> YENİ TOPLULUK</p>
+          <h2 id="create-server-title">Sunucunu kur</h2>
+          <p>Arkadaşların için bir isim belirle. Sunucun hazır olduğunda davet bağlantısını paylaşabilirsin.</p>
+          <label for="new-server-name">Sunucu adı</label>
+          <input id="new-server-name" name="name" type="text" maxlength="48" minlength="2" placeholder="Örn. Oyun arkadaşları" required>
+          <div class="dialog-actions">
+            <button id="cancel-create-server" class="dialog-cancel" type="button">Vazgeç</button>
+            <button class="primary-button" type="submit"><span>Sunucu kur</span><span aria-hidden="true">→</span></button>
+          </div>
+        </form>
+      </dialog>
+
+      <dialog id="rename-dialog" class="create-server-dialog" aria-labelledby="rename-title">
+        <form id="rename-form">
+          <button id="close-rename" class="dialog-close" type="button" aria-label="Kapat">×</button>
+          <div class="card-icon" aria-hidden="true">✎</div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> DÜZENLE</p>
+          <h2 id="rename-title">Adı düzenle</h2>
+          <label id="rename-label" for="rename-input">Yeni ad</label>
+          <input id="rename-input" name="name" type="text" minlength="2" maxlength="48" required>
+          <label id="channel-category-label" for="channel-category">Kategori</label>
+          <select id="channel-category" name="categoryId"></select>
+          <section id="channel-permissions-section" class="channel-permissions-section" hidden>
+            <h3>İzinler</h3>
+            <label for="channel-permission-role">Rol</label>
+            <select id="channel-permission-role"></select>
+            <p class="settings-note">Her izin için reddet, sunucu rolünden devral veya izin ver seçeneklerinden birini seç.</p>
+            <div id="channel-permission-list" class="channel-permission-list"></div>
+            <button id="save-channel-permissions" class="settings-secondary-button" type="button">İzinleri kaydet</button>
+          </section>
+          <div class="dialog-actions">
+            <button id="delete-channel" class="dialog-cancel role-delete-button" type="button" hidden>Odayı sil</button>
+            <button id="cancel-rename" class="dialog-cancel" type="button">Vazgeç</button>
+            <button id="save-rename" class="primary-button" type="submit"><span>Kaydet</span><span aria-hidden="true">→</span></button>
+          </div>
+        </form>
+      </dialog>
+
+      <dialog id="create-category-dialog" class="create-server-dialog" aria-labelledby="create-category-title">
+        <form id="create-category-form">
+          <button id="close-create-category" class="dialog-close" type="button" aria-label="Kapat">×</button>
+          <div class="card-icon" aria-hidden="true">▤</div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> SUNUCU DÜZENİ</p>
+          <h2 id="create-category-title">Kategori oluştur</h2>
+          <label for="new-category-name">Kategori adı</label>
+          <input id="new-category-name" name="name" type="text" minlength="2" maxlength="32" placeholder="Örn. Oyun odaları" required>
+          <div class="dialog-actions">
+            <button id="cancel-create-category" class="dialog-cancel" type="button">Vazgeç</button>
+            <button class="primary-button" type="submit"><span>Kategori oluştur</span><span aria-hidden="true">→</span></button>
+          </div>
+        </form>
+      </dialog>
+
+      <dialog id="create-channel-dialog" class="create-server-dialog" aria-labelledby="create-channel-title">
+        <form id="create-channel-form">
+          <button id="close-create-channel" class="dialog-close" type="button" aria-label="Kapat">×</button>
+          <div class="card-icon" aria-hidden="true">＋</div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> SUNUCU DÜZENİ</p>
+          <h2 id="create-channel-title">Kanal oluştur</h2>
+          <label for="new-channel-name">Kanal adı</label>
+          <input id="new-channel-name" name="name" type="text" minlength="2" maxlength="32" required>
+          <label for="new-channel-type">Kanal türü</label>
+          <select id="new-channel-type" name="type">
+            <option value="voice">Ses odası</option>
+            <option value="text">Sohbet odası</option>
+          </select>
+          <input id="new-channel-category" name="categoryId" type="hidden">
+          <div class="dialog-actions">
+            <button id="cancel-create-channel" class="dialog-cancel" type="button">Vazgeç</button>
+            <button class="primary-button" type="submit"><span>Kanal oluştur</span><span aria-hidden="true">→</span></button>
+          </div>
+        </form>
+      </dialog>
+
+      <dialog id="server-settings-dialog" class="create-server-dialog server-settings-dialog" aria-labelledby="server-settings-title">
+        <form id="server-settings-form">
+          <button id="close-server-settings" class="dialog-close" type="button" aria-label="Kapat">×</button>
+          <div class="card-icon" aria-hidden="true">⚙</div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> SUNUCU YÖNETİMİ</p>
+          <h2 id="server-settings-title">Sunucu ayarları</h2>
+          <label for="settings-server-name">Sunucu adı</label>
+          <input id="settings-server-name" name="name" type="text" minlength="2" maxlength="48" required>
+          <label for="settings-server-password">Sunucu şifresi <span id="settings-password-state"></span></label>
+          <input id="settings-server-password" name="password" type="password" minlength="8" maxlength="128" autocomplete="new-password" placeholder="Değiştirmek için yeni şifre gir">
+          <label class="settings-checkbox"><input id="clear-server-password" name="clearPassword" type="checkbox"> Kayıtlı sunucu şifresini kaldır</label>
+          <label for="settings-server-image">Sunucu fotoğrafı</label>
+          <div class="server-image-settings">
+            <img id="server-image-preview" alt="" hidden>
+            <span id="server-image-placeholder" aria-hidden="true">◎</span>
+            <input id="settings-server-image" name="image" type="file" accept="image/png,image/jpeg,image/webp">
+          </div>
+          <label class="settings-checkbox"><input id="clear-server-image" name="clearImage" type="checkbox"> Sunucu fotoğrafını kaldır</label>
+          <p class="settings-note">PNG, JPEG veya WebP · büyük fotoğraflar 256 KB sınırına göre otomatik küçültülür. Şifre ayar olarak saklanır ve sunucuya katılımı kısıtlamaz.</p>
+          <button id="open-server-roles-from-settings" class="settings-secondary-button" type="button">♙ Roller ve yetkileri yönet</button>
+          <button id="delete-server" class="settings-danger-button" type="button" hidden>Sunucuyu sil</button>
+          <div class="dialog-actions">
+            <button id="cancel-server-settings" class="dialog-cancel" type="button">Vazgeç</button>
+            <button class="primary-button" type="submit"><span>Değişiklikleri kaydet</span><span aria-hidden="true">→</span></button>
+          </div>
+        </form>
+      </dialog>
+
+      <dialog id="server-roles-dialog" class="create-server-dialog server-settings-dialog server-roles-dialog" aria-labelledby="server-roles-title">
+        <div class="roles-dialog-content">
+          <button id="close-server-roles" class="dialog-close" type="button" aria-label="Kapat">×</button>
+          <p class="eyebrow"><span class="eyebrow-line"></span> SUNUCU YÖNETİMİ</p>
+          <h2 id="server-roles-title">Roller ve yetkiler</h2>
+          <p class="settings-note">Roller üyeleri gruplandırır. Buradaki yetkiler kanal, üye, rol, davet ve sunucu yönetimi işlemlerinde uygulanır.</p>
+          <button id="edit-default-server-role" class="default-role-card" type="button">
+            <span class="default-role-icon" aria-hidden="true">♟</span>
+            <span><strong id="default-server-role-name">Varsayılan izinler</strong><small>@everyone · kayıtlı tüm sunucu üyeleri için geçerlidir</small></span>
+            <span aria-hidden="true">›</span>
+          </button>
+          <div id="roles-list-panel">
+            <div class="roles-toolbar">
+              <label class="roles-search"><span aria-hidden="true">⌕</span><input id="server-role-search" type="search" placeholder="Rolleri ara" aria-label="Rolleri ara"></label>
+              <button id="create-server-role" class="primary-button" type="button">＋ Rol oluştur</button>
+            </div>
+            <div class="roles-table-heading"><span>Roller</span><span>Üyeler</span></div>
+            <div id="server-role-list" class="server-role-list" aria-live="polite"></div>
+            <h3 class="settings-section-title">Üye rolleri</h3>
+            <p class="settings-note">Kayıtlı hesapla sunucuya katılan üyelere rol atayarak izinleri etkinleştir.</p>
+            <div id="server-role-members" class="server-role-members"></div>
+          </div>
+          <form id="server-role-form" class="server-role-form" hidden>
+            <button id="back-to-server-roles" class="roles-back-button" type="button">← Rollere dön</button>
+            <label for="server-role-name">Rol adı</label>
+            <input id="server-role-name" name="name" type="text" minlength="2" maxlength="32" required>
+            <label for="server-role-color">Rol rengi</label>
+            <input id="server-role-color" name="color" type="color" value="#5865f2">
+            <h3 class="settings-section-title">İzinler</h3>
+            <div class="role-permission-list">
+              <label class="role-permission"><span><strong>Sunucuyu Yönet</strong><small>Sunucu adını, fotoğrafını ve sunucu şifresini değiştirmeye izin verir.</small></span><input name="permissions" type="checkbox" value="manage_server"></label>
+              <label class="role-permission"><span><strong>Kanalları Yönet</strong><small>Sunucuda ses kanalı oluşturup kanal adlarını değiştirmeye izin verir.</small></span><input name="permissions" type="checkbox" value="manage_channels"></label>
+              <label class="role-permission"><span><strong>Kanalları Taşı</strong><small>Oda ve kategorilerin sırasını ve kategori konumunu değiştirmeye izin verir; kanal düzenleme yetkisi vermez.</small></span><input name="permissions" type="checkbox" value="move_channels"></label>
+              <label class="role-permission"><span><strong>Rolleri Yönet</strong><small>Roller oluşturup düzenlemeye, silmeye ve üyelere rol atamaya izin verir.</small></span><input name="permissions" type="checkbox" value="manage_roles"></label>
+              <label class="role-permission"><span><strong>Takma Adları Yönet</strong><small>Üyelerin bu sunucudaki takma adlarını değiştirmeye izin verir.</small></span><input name="permissions" type="checkbox" value="manage_nicknames"></label>
+              <label class="role-permission"><span><strong>Üyeleri At</strong><small>Üyeleri bu sunucudan çıkarmaya izin verir.</small></span><input name="permissions" type="checkbox" value="kick_members"></label>
+              <label class="role-permission"><span><strong>Üyeleri Yasakla</strong><small>Üyeleri sunucudan çıkarmaya ve yeniden katılmalarını engellemeye izin verir.</small></span><input name="permissions" type="checkbox" value="ban_members"></label>
+              <label class="role-permission"><span><strong>Davet Oluştur</strong><small>Sunucuya katılmak için yeni davet bağlantısı oluşturmaya izin verir.</small></span><input name="permissions" type="checkbox" value="create_invite"></label>
+            </div>
+            <div class="dialog-actions">
+              <button id="delete-server-role" class="dialog-cancel role-delete-button" type="button">Rolü sil</button>
+              <button class="primary-button" type="submit"><span>Kaydet</span><span aria-hidden="true">→</span></button>
+            </div>
+          </form>
+        </div>
+      </dialog>
+
+      <dialog id="user-settings-dialog" class="create-server-dialog user-settings-dialog" aria-labelledby="user-settings-title">
+        <form id="user-settings-form">
+          <button id="close-user-settings" class="dialog-close" type="button" aria-label="Kapat">×</button>
+          <p class="eyebrow"><span class="eyebrow-line"></span> HESAP YÖNETİMİ</p>
+          <h2 id="user-settings-title">Kullanıcı ayarları</h2>
+          <nav class="user-settings-tabs" aria-label="Kullanıcı ayarları">
+            <button type="button" class="is-active" data-settings-page="security">Şifre ve Güvenlik</button>
+            <button type="button" data-settings-page="audio">Ses</button>
+          </nav>
+          <section class="user-settings-page" data-settings-content="security">
+            <button id="edit-user-profile" class="settings-secondary-button" type="button">Profili düzenle</button>
+            <p class="settings-note">Hesap e-postası: <strong id="settings-email"></strong></p>
+            <h3 class="settings-section-title">Şifreyi değiştir</h3>
+            <label for="settings-current-password">Mevcut şifre</label>
+            <input id="settings-current-password" name="currentPassword" type="password" maxlength="128" autocomplete="current-password">
+            <label class="settings-checkbox"><input id="allow-direct-messages" type="checkbox"><span>Arkadaşım olmayan kullanıcıların bana özel mesaj göndermesine izin ver</span></label>
+            <p class="settings-note">Bu tercih yalnızca gelen yeni mesajları kontrol eder. Engellediğin kullanıcılar sana mesaj gönderemez.</p>
+            <label for="settings-new-password">Yeni şifre</label>
+            <input id="settings-new-password" name="newPassword" type="password" minlength="8" maxlength="128" autocomplete="new-password">
+            <button id="change-password-button" class="settings-secondary-button" type="button">Şifreyi değiştir</button>
+            <h3 class="settings-section-title">Giriş yapılan cihazlar</h3>
+            <div id="account-sessions" class="account-sessions"></div>
+          </section>
+          <section class="user-settings-page" data-settings-content="audio" hidden>
+            <h3 class="settings-section-title">Ses</h3>
+            <div class="audio-settings-grid">
+              <div>
+                <label for="audio-input-device">Mikrofon</label>
+                <select id="audio-input-device"></select>
+                <label for="audio-input-volume">Mikrofon ses seviyesi <output id="audio-input-volume-value">100%</output></label>
+                <input id="audio-input-volume" type="range" min="0" max="200" value="100">
+              </div>
+              <div>
+                <label for="audio-output-device">Hoparlör</label>
+                <select id="audio-output-device"></select>
+                <label for="audio-output-volume">Hoparlör ses seviyesi <output id="audio-output-volume-value">100%</output></label>
+                <input id="audio-output-volume" type="range" min="0" max="100" value="100">
+              </div>
+            </div>
+            <div class="audio-test-controls">
+              <button id="microphone-test-button" class="settings-secondary-button" type="button">Mikrofon Testi</button>
+              <div class="audio-level-meter" role="meter" aria-label="Mikrofon seviyesi" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <span id="audio-input-meter"></span>
+              </div>
+            </div>
+            <button id="speaker-test-button" class="settings-secondary-button" type="button">Hoparlör Testi</button>
+            <p class="settings-note">Ses cihazı seçimleri bu tarayıcıda saklanır. Mikrofon izni için HTTPS veya localhost gerekir.</p>
+          </section>
+          <div class="dialog-actions">
+            <button id="cancel-user-settings" class="dialog-cancel" type="button">Kapat</button>
+          </div>
+        </form>
+      </dialog>
+
+      <dialog id="profile-edit-dialog" class="create-server-dialog profile-edit-dialog" aria-labelledby="profile-edit-title">
+        <form id="profile-edit-form">
+          <button id="close-profile-edit" class="dialog-close" type="button" aria-label="Kapat">×</button>
+          <div class="profile-edit-heading">
+            <span id="profile-edit-avatar" class="account-avatar"></span>
+            <div><p class="eyebrow">PROFİL</p><h2 id="profile-edit-title">Profili düzenle</h2></div>
+          </div>
+          <label for="profile-avatar-input">Profil fotoğrafı</label>
+          <div class="profile-avatar-upload">
+            <span id="profile-avatar-preview" class="account-avatar" aria-label="Profil fotoğrafı önizlemesi"></span>
+            <div class="profile-avatar-actions">
+              <input id="profile-avatar-input" type="file" accept="image/png,image/jpeg,image/webp">
+              <button id="profile-avatar-remove" class="settings-secondary-button" type="button">Fotoğrafı kaldır</button>
+              <small>PNG, JPEG veya WebP. Fotoğraf otomatik küçültülür.</small>
+            </div>
+          </div>
+          <label for="profile-edit-username">Görünen ad</label>
+          <input id="profile-edit-username" name="username" type="text" minlength="3" maxlength="24" autocomplete="nickname" required>
+          <label for="profile-edit-bio">Biyografi</label>
+          <textarea id="profile-edit-bio" name="bio" maxlength="500" rows="4" placeholder="Kendinden kısaca bahset"></textarea>
+          <p class="settings-note">En fazla 500 karakter.</p>
+          <h3 class="settings-section-title">Üye olduğu tarih</h3>
+          <p id="profile-edit-joined" class="profile-joined-date"></p>
+          <div class="dialog-actions">
+            <button id="cancel-profile-edit" class="dialog-cancel" type="button">Vazgeç</button>
+            <button class="primary-button" type="submit"><span>Kaydet</span><span aria-hidden="true">→</span></button>
+          </div>
+        </form>
+      </dialog>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </main>
+    <script src="mobile-nav.js" defer></script>
+  </body>
+</html>
